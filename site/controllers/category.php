@@ -42,6 +42,7 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
     }
 
 	function remove() {
+		Session::checkToken('request') or jexit(Text::_('JINVALID_TOKEN'));
 		$app		= Factory::getApplication();
 		$user 		= Factory::getUser();
 		$view 		= $this->input->get('view', '');
@@ -55,16 +56,11 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
 
 		$model = $this->getModel('category');
 
-		// Get catid of an id in case catid will be not send (SEF)
-		$catidAlias = $catid; // because of JRoute redirect
-		if ($id > 0 && $catid == '') {
-			$catidObject 		= $model->getCategoryIdFromImageId($id);
-			$catid 				= (int)$catidObject->catid;
-			$catidAliasObject 	= $model->getCategoryAlias($catid);
-			if ($catidAliasObject->alias !='') {
-				$catidAlias		= $catid . ':' . $catidAliasObject->alias;
-			}
-		}
+		// Category is ALWAYS derived from the image, never trusted from the request (IDOR protection)
+		$catidObject		= $model->getCategoryIdFromImageId($id);
+		$catid				= $catidObject ? (int)$catidObject->catid : 0;
+		$catidAliasObject	= $model->getCategoryAlias($catid);
+		$catidAlias			= ($catidAliasObject && $catidAliasObject->alias != '') ? $catid . ':' . $catidAliasObject->alias : $catid;
 
 		// USER RIGHT - DELETE - - - - - - - - -
 		// 2, 2 means that user access will be ignored in function getUserRight for display Delete button
@@ -89,7 +85,7 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
 		}
 
 		if ($rightDisplayDelete == 1) {
-			if(!$model->delete((int)$id)) {
+			if(!$model->delete((int)$id, (int)$catid)) {
 			$msg = Text::_('COM_PHOCAGALLERY_ERROR_DELETING_ITEM');
 			} else {
 			$msg = Text::_('COM_PHOCAGALLERY_SUCCESS_DELETING_ITEM');
@@ -119,6 +115,7 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
 	}
 
 	function publish() {
+		Session::checkToken('request') or jexit(Text::_('JINVALID_TOKEN'));
 		$app	= Factory::getApplication();
 
 		$user 		= Factory::getUser();
@@ -131,16 +128,11 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
 
 		$model = $this->getModel('category');
 
-		// Get catid of an id in case catid will be not send (SEF)
-		$catidAlias = $catid; // because of JRoute redirect
-		if ($id > 0 && $catid == '') {
-		$catidObject 		= $model->getCategoryIdFromImageId($id);
-			$catid 				= (int)$catidObject->catid;
-			$catidAliasObject 	= $model->getCategoryAlias($catid);
-			if ($catidAliasObject->alias !='') {
-				$catidAlias		= $catid . ':' . $catidAliasObject->alias;
-			}
-		}
+		// Category is ALWAYS derived from the image, never trusted from the request (IDOR protection)
+		$catidObject		= $model->getCategoryIdFromImageId($id);
+		$catid				= $catidObject ? (int)$catidObject->catid : 0;
+		$catidAliasObject	= $model->getCategoryAlias($catid);
+		$catidAlias			= ($catidAliasObject && $catidAliasObject->alias != '') ? $catid . ':' . $catidAliasObject->alias : $catid;
 
 		// USER RIGHT - DELETE - - - - - -
 		// 2, 2 means that user access will be ignored in function getUserRight for display Delete button
@@ -165,7 +157,7 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
 		}
 
 		if ($rightDisplayDelete == 1) {
-			if(!$model->publish((int)$id, 1)) {
+			if(!$model->publish((int)$id, 1, (int)$catid)) {
 			$msg = Text::_('COM_PHOCAGALLERY_ERROR_PUBLISHING_ITEM');
 			} else {
 			$msg = Text::_('COM_PHOCAGALLERY_SUCCESS_PUBLISHING_ITEM');
@@ -186,6 +178,7 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
 	}
 
 	function unpublish() {
+		Session::checkToken('request') or jexit(Text::_('JINVALID_TOKEN'));
 		$app	= Factory::getApplication();
 		$user 		= Factory::getUser();
 		$view 		= $this->input->get('view', '', 'string');
@@ -199,16 +192,11 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
 
 
 
-		// Get catid of an id in case catid will be not send (SEF)
-		$catidAlias = $catid; // because of JRoute redirect
-		if ($id > 0 && $catid == '') {
-			$catidObject 		= $model->getCategoryIdFromImageId($id);
-			$catid 				= (int)$catidObject->catid;
-			$catidAliasObject 	= $model->getCategoryAlias($catid);
-			if ($catidAliasObject->alias !='') {
-				$catidAlias		= $catid . ':' . $catidAliasObject->alias;
-			}
-		}
+		// Category is ALWAYS derived from the image, never trusted from the request (IDOR protection)
+		$catidObject		= $model->getCategoryIdFromImageId($id);
+		$catid				= $catidObject ? (int)$catidObject->catid : 0;
+		$catidAliasObject	= $model->getCategoryAlias($catid);
+		$catidAlias			= ($catidAliasObject && $catidAliasObject->alias != '') ? $catid . ':' . $catidAliasObject->alias : $catid;
 
 		// USER RIGHT - DELETE - - - - - - - - - -
 		// 2, 2 means that user access will be ignored in function getUserRight for display Delete button
@@ -235,7 +223,7 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
 		}
 
 		if ($rightDisplayDelete == 1) {
-			if(!$model->publish((int)$id, 0)) {
+			if(!$model->publish((int)$id, 0, (int)$catid)) {
 				$msg = Text::_('COM_PHOCAGALLERY_ERROR_UNPUBLISHING_ITEM');
 			} else {
 

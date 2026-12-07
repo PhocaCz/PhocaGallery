@@ -369,34 +369,44 @@ class PhocagalleryModelCategory extends BaseDatabaseModel
 	/*
 	 * Actions
 	 */
-	function delete($id = 0) {
+	function delete($id = 0, $catid = 0) {
 
-		// Get all filenames we want to delete from database, we delete all thumbnails from server of this file
-		$queryd = 'SELECT filename as filename FROM #__phocagallery WHERE id ='.(int)$id;
+		$id		= (int)$id;
+		$catid	= (int)$catid;
+
+		// Both must be known. $catid must be the category derived from the image in the controller.
+		if ($id < 1 || $catid < 1) {
+			return false;
+		}
+
+		// Get the filename only if the image really belongs to the verified category
+		$queryd = 'SELECT filename FROM #__phocagallery'
+			. ' WHERE id = ' . $id
+			. ' AND catid = ' . $catid;
 		$this->_db->setQuery($queryd);
 		$file_object = $this->_db->loadObjectList();
 
+		if (empty($file_object)) {
+			return false;// image does not exist in this category - nothing is deleted
+		}
+
 		$query = 'DELETE FROM #__phocagallery'
-			. ' WHERE id ='.(int)$id;
-
-		$this->_db->setQuery( $query );
+			. ' WHERE id = ' . $id
+			. ' AND catid = ' . $catid;
+		$this->_db->setQuery($query);
 		$this->_db->execute();
-		/*if(!$this->_db->query()) {
-			$this->setError('Database Error 2');
-			return false;
-		}*/
 
-		// Delete thumbnails - medium and large, small from server
-		// All id we want to delete - gel all filenames
-		foreach ($file_object as $key => $value) {
-			//The file can be stored in other category - don't delete it from server because other category use it
-			$querys = "SELECT id as id FROM #__phocagallery WHERE filename='".$value->filename."' ";
-			$this->_db->setQuery($queryd);
+		// Delete thumbnails and the file from server, but only if no other record uses the same file
+		foreach ($file_object as $value) {
+
+			$querys = 'SELECT id FROM #__phocagallery'
+				. ' WHERE filename = ' . $this->_db->quote($value->filename);
+			$this->_db->setQuery($querys, 0, 1);
 			$same_file_object = $this->_db->loadObject();
 
-			//same file in other category doesn't exist - we can delete it
-			if (!$same_file_object){
-				//Delete all thumbnail files but not original
+			// same file in other category doesn't exist - we can delete it
+			if (!$same_file_object) {
+				// Delete all thumbnail files but not original
 				PhocaGalleryFileThumbnail::deleteFileThumbnail($value->filename, 1, 1, 1);
 				PhocaGalleryFile::deleteFile($value->filename);
 			}
@@ -404,20 +414,25 @@ class PhocagalleryModelCategory extends BaseDatabaseModel
 		return true;
 	}
 
-	function publish($id = 0, $publish = 1) {
+	function publish($id = 0, $publish = 1, $catid = 0) {
 
-		$user 	= Factory::getUser();
-		$query = 'UPDATE #__phocagallery'
-			. ' SET published = '.(int) $publish
-			. ' WHERE id = '.(int)$id
-			. ' AND ( checked_out = 0 OR ( checked_out = '.(int) $user->get('id').' ) )';
+		$user	= Factory::getUser();
+		$id		= (int)$id;
+		$catid	= (int)$catid;
 
-		$this->_db->setQuery( $query );
-		$this->_db->execute();
-		/*if (!$this->_db->query()) {
-			$this->setError('Database Error 2');
+		if ($id < 1 || $catid < 1) {
 			return false;
-		}*/
+		}
+
+		$query = 'UPDATE #__phocagallery'
+			. ' SET published = ' . (int) $publish
+			. ' WHERE id = ' . $id
+			. ' AND catid = ' . $catid
+			. ' AND ( checked_out = 0 OR ( checked_out = ' . (int) $user->get('id') . ' ) )';
+
+		$this->_db->setQuery($query);
+		$this->_db->execute();
+
 		return true;
 	}
 

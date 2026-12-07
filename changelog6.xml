@@ -3,6 +3,18 @@
 	<changelog>
 		<element>com_phocagallery</element>
 		<type>component</type>
+		<version>6.1.8</version>
+		<security>
+			<item><![CDATA[Images could be deleted, published or unpublished in other categories (category is now taken from the image, not from the request)]]></item>
+			<item><![CDATA[Delete, publish and unpublish in the category view now require a security token]]></item>
+			<item><![CDATA[Saving order in User Control Panel now requires login, a token and ownership of the items]]></item>
+			<item><![CDATA[Other User Control Panel actions (publish, unpublish, delete, move up/down) now require a security token]]></item>
+			<item><![CDATA[A file is no longer deleted from the server when another image still uses it]]></item>
+		</security>
+	</changelog>
+	<changelog>
+		<element>com_phocagallery</element>
+		<type>component</type>
 		<version>6.1.7</version>
 		<security>
 			<item><![CDATA[Fixed stored XSS in YouTube links: the video ID is now strictly validated and the embed URL is escaped on output]]></item>

@@ -297,6 +297,7 @@ class PhocaGalleryControllerUser extends PhocaGalleryController
 	//
 	// = = = = = = = = = =
 	function publishsubcat() {
+		Session::checkToken( 'request' ) or jexit( 'Invalid Token' );
 		$id 				= $this->input->get( 'id', '', 'string'  );
 		$model 				= $this->getModel('user');
 		$isOwnerCategory 	= $model->isOwnerCategory((int)$this->_user->id, (int)$id);
@@ -321,6 +322,7 @@ class PhocaGalleryControllerUser extends PhocaGalleryController
 	}
 
 	function unpublishsubcat() {
+		Session::checkToken( 'request' ) or jexit( 'Invalid Token' );
 		$id 				= $this->input->get( 'id', '', 'string'  );
 		$model 				= $this->getModel('user');
 		$isOwnerCategory 	= $model->isOwnerCategory((int)$this->_user->id, (int)$id);
@@ -346,6 +348,7 @@ class PhocaGalleryControllerUser extends PhocaGalleryController
 	}
 
 	function ordersubcat() {
+		Session::checkToken( 'request' ) or jexit( 'Invalid Token' );
 		$id 				= $this->input->get( 'id', '', 'string'  );
 		$task 				= $this->input->get( 'task', '', 'string' );
 		$model 				= $this->getModel( 'user' );
@@ -368,12 +371,31 @@ class PhocaGalleryControllerUser extends PhocaGalleryController
 	}
 
 	function saveordersubcat() {
+
+		Session::checkToken() or jexit( 'Invalid Token' );
+		$app	= Factory::getApplication();
+
+		// Login is required
+		if ((int)$this->_user->id < 1) {
+			$app->enqueueMessage($this->_loginstr);
+			$app->redirect($this->_loginurl);
+			exit;
+		}
+
 		$cid 			= $this->input->get( 'cid', array(), 'array' );
 		$order 			= $this->input->get( 'order', array(), 'array' );
 		$model 			= $this->getModel( 'user' );
-		$app	= Factory::getApplication();
 		\Joomla\Utilities\ArrayHelper::toInteger($cid);
 		\Joomla\Utilities\ArrayHelper::toInteger($order);
+
+		// Every submitted item must belong to the logged in user
+		foreach ($cid as $itemId) {
+			if (!$model->isOwnerCategory((int)$this->_user->id, (int)$itemId)) {
+				$app->enqueueMessage($this->_loginstr);
+				$app->redirect($this->_loginurl);
+				exit;
+			}
+		}
 
 		$model->saveordersubcat($cid, $order);
 		$msg = Text::_( 'COM_PHOCAGALLERY_NEW_ORDERING_SAVED' );
@@ -384,6 +406,7 @@ class PhocaGalleryControllerUser extends PhocaGalleryController
 	}
 
 	function removesubcat() {
+		Session::checkToken( 'request' ) or jexit( 'Invalid Token' );
 		$id 				= $this->input->get( 'id', '', 'string'  );
 		$model 				= $this->getModel('user');
 		$isOwnerCategory 	= $model->isOwnerCategory((int)$this->_user->id, (int)$id);
@@ -1196,6 +1219,7 @@ class PhocaGalleryControllerUser extends PhocaGalleryController
 	}
 
 	function publishimage() {
+		Session::checkToken( 'request' ) or jexit( 'Invalid Token' );
 		$id 				= $this->input->get( 'id', '', 'string'  );
 		$model 				= $this->getModel('user');
 		$isOwnerCategory 	= $model->isOwnerCategoryImage((int)$this->_user->id, (int)$id);
@@ -1220,6 +1244,7 @@ class PhocaGalleryControllerUser extends PhocaGalleryController
 	}
 
 	function unpublishimage() {
+		Session::checkToken( 'request' ) or jexit( 'Invalid Token' );
 		$id 				= $this->input->get( 'id', '', 'string'  );
 		$model 				= $this->getModel('user');
 		$isOwnerCategory 	= $model->isOwnerCategoryImage((int)$this->_user->id, (int)$id);
@@ -1244,6 +1269,7 @@ class PhocaGalleryControllerUser extends PhocaGalleryController
 	}
 
 	function orderimage() {
+		Session::checkToken( 'request' ) or jexit( 'Invalid Token' );
 		$id 				= $this->input->get( 'id', 0, 'string'  );
 		$task 				= $this->input->get( 'task', '', 'string' );
 		$model 				= $this->getModel( 'user' );
@@ -1270,12 +1296,31 @@ class PhocaGalleryControllerUser extends PhocaGalleryController
 	}
 
 	function saveorderimage() {
+
+		Session::checkToken() or jexit( 'Invalid Token' );
+		$app	= Factory::getApplication();
+
+		// Login is required
+		if ((int)$this->_user->id < 1) {
+			$app->enqueueMessage($this->_loginstr);
+			$app->redirect($this->_loginurl);
+			exit;
+		}
+
 		$cid 			= $this->input->get( 'cid', array(), 'array' );
 		$order 			= $this->input->get( 'order', array(), 'array' );
 		$model 			= $this->getModel( 'user' );
 		\Joomla\Utilities\ArrayHelper::toInteger($cid);
 		\Joomla\Utilities\ArrayHelper::toInteger($order);
-		$app	= Factory::getApplication();
+
+		// Every submitted item must belong to the logged in user
+		foreach ($cid as $itemId) {
+			if (!$model->isOwnerCategoryImage((int)$this->_user->id, (int)$itemId)) {
+				$app->enqueueMessage($this->_loginstr);
+				$app->redirect($this->_loginurl);
+				exit;
+			}
+		}
 
 		$model->saveorderimage($cid, $order);
 		$msg = Text::_( 'COM_PHOCAGALLERY_NEW_ORDERING_SAVED' );
@@ -1286,6 +1331,7 @@ class PhocaGalleryControllerUser extends PhocaGalleryController
 	}
 
 	function removeimage() {
+		Session::checkToken( 'request' ) or jexit( 'Invalid Token' );
 		$id 				= $this->input->get( 'id', '', 'string'  );
 		$model 				= $this->getModel('user');
 		$isOwnerCategory 	= $model->isOwnerCategoryImage((int)$this->_user->id, (int)$id);
