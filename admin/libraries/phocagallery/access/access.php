@@ -17,6 +17,39 @@ use Joomla\CMS\Component\ComponentHelper;
 
 class PhocaGalleryAccess
 {
+	/**
+	 * Editor-button (link) views list internal data. Only logged-in users who can create/edit content may use them.
+	 */
+	public static function canUseLinkViews() {
+		$user = Factory::getUser();
+		if ($user->guest) {
+			return false;
+		}
+		foreach (array('com_content', 'com_phocagallery') as $asset) {
+			if ($user->authorise('core.create', $asset) || $user->authorise('core.edit', $asset) || $user->authorise('core.edit.own', $asset)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Throws 403 if the current user is not allowed to use the link views.
+	 */
+	public static function checkLinkViewsAccess() {
+		if (!self::canUseLinkViews()) {
+			throw new \Exception(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+		}
+	}
+
+	/**
+	 * Can the current user see an item (image/category data) according to the category access rights?
+	 */
+	public static function canViewCategoryItem($catAccess, $catAccessUserId) {
+		$user = Factory::getUser();
+		return (int)self::getUserRight('accessuserid', $catAccessUserId, $catAccess, $user->getAuthorisedViewLevels(), $user->get('id', 0), 0) > 0;
+	}
+
 	/*
 	 * Get info about access in only one category
 	 */

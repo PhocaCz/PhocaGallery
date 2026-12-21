@@ -1092,7 +1092,7 @@ class PhocaGalleryCpModelPhocaGalleryC extends AdminModel
 
 
 		$cUrl = curl_init();
-		curl_setopt($cUrl, CURLOPT_SSL_VERIFYPEER, false);
+		//curl_setopt($cUrl, CURLOPT_SSL_VERIFYPEER, false);
 		curl_setopt($cUrl, CURLOPT_RETURNTRANSFER, true);
 		curl_setopt($cUrl, CURLOPT_URL,"https://api.imgur.com/3/album/".urlencode($data['imguralbum']));
 		curl_setopt($cUrl, CURLOPT_HTTPHEADER, array('Authorization: Client-ID ' . urlencode($data['imgurclient'])));
@@ -1123,11 +1123,11 @@ class PhocaGalleryCpModelPhocaGalleryC extends AdminModel
 						//$row->date = gmdate('Y-m-d H:i:s');
 						$dataImg[$i]['extid'] = $v['id'];
 
-						$dataImg[$i]['title'] = $v['title'];
+						$dataImg[$i]['title'] = htmlspecialchars($v['title'], ENT_QUOTES, 'UTF-8');
 						if ($dataImg[$i]['title'] == '') {
 							$dataImg[$i]['title'] = $v['id'];
 						}
-						$dataImg[$i]['description'] = $v['description'];
+						$dataImg[$i]['description'] = htmlspecialchars($v['description'], ENT_QUOTES, 'UTF-8');
 						$dataImg[$i]['extl'] = $l;
 						$dataImg[$i]['extm'] = $m;
 						$dataImg[$i]['exts'] = $s;
@@ -1875,6 +1875,7 @@ class PhocaGalleryCpModelPhocaGalleryC extends AdminModel
 				$query = "DELETE FROM #__phocagallery"
 				. " WHERE catid = ".(int)$catid
 				. " AND extid IS NOT NULL"
+				. " AND extid <> ''"
 				//. " AND exttype =".(int)$exttype;
 
 				// We need to remove all possible external images

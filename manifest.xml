@@ -64,13 +64,13 @@
 		<description><![CDATA[ Phoca Gallery is an efficient image gallery extension for Joomla! CMS. ]]></description>
 		<element>com_phocagallery</element>
 		<type>component</type>
-		<version>6.1.8</version>
-		<infourl title="Phoca Gallery 6.1.8">http://www.phoca.cz/version/index.php?phocagallery=6.1.8</infourl>
+		<version>6.1.9</version>
+		<infourl title="Phoca Gallery 6.1.9">http://www.phoca.cz/version/index.php?phocagallery=6.1.9</infourl>
 		<changelogurl>https://raw.githubusercontent.com/PhocaCz/PhocaGallery/master/changelog6.xml</changelogurl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaGallery/releases/download/6.1.8/com_phocagallery_v6.1.8.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaGallery/releases/download/6.1.9/com_phocagallery_v6.1.9.zip</downloadurl>
 		</downloads>
-		<sha512>8d1a0f8dedad49e2d6b73f5590f3bb0b86738e65ad49d816a21a91183eddb5b0022d862f0386e26a5cf6e584f09860a183f4faff38c4c2c8ed423b44219cd09a</sha512>
+		<sha512>c416d20be4cf8c41397bde3168fda2a9ea936e86b2ba7673f9f45de0de89213b807a8af039398d5fd5a83ca2c839476c135b0d944cda20cba7f6614b6e7400b8</sha512>
 		<tags>
 			<tag>stable</tag>
 		</tags>

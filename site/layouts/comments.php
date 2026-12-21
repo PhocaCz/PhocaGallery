@@ -34,7 +34,8 @@ if (!empty($t['commentitem'])){
 
 		echo '<blockquote>'
 			.'<h4><svg class="ph-si ph-si-user"><use xlink:href="#ph-si-user"></use></svg>'.$v->name.'</h4>'
-			.'<p><strong>'.PhocaGalleryText::wordDelete($v->title, 50, '...').'</strong></p>'
+			//.'<p><strong>'.PhocaGalleryText::wordDelete($v->title, 50, '...').'</strong></p>'
+			.'<p><strong>'.htmlspecialchars((string) PhocaGalleryText::wordDelete($v->title, 50, '...'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</strong></p>'
 			.'<p>'.$comment.'</p>'
 			.'<p style="text-align:right"><small>'.$date.'</small></p>'
 			.'</blockquote>';

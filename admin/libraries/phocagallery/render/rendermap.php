@@ -213,9 +213,15 @@ class PhocaGalleryRenderMap
 		$output .= ', map: '.$this->_map;
 		$output .= '});'."\n";
 
-		$output .= 'var infoPhocaWindow'.$id.' = new google.maps.InfoWindow({'."\n"
+		$textJson = json_encode( $text, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
+
+		$output .= 'var infoPhocaWindow' . $id . ' = new google.maps.InfoWindow({' . "\n"
+				 . ' content: ' . ($textJson !== false ? $textJson : '""') . "\n"
+				 . '});' . "\n";
+
+		/*$output .= 'var infoPhocaWindow'.$id.' = new google.maps.InfoWindow({'."\n"
 				 .' content: \''.$text.'\''."\n"
-				 .'});'."\n";
+				 .'});'."\n";*/
 
 		$output .= 'google.maps.event.addListener(markerPhocaMarker'.$id.', \'click\', function() {'."\n"
 			.' infoPhocaWindow'.$id.'.open('.$this->_map.', markerPhocaMarker'.$id.' );'."\n"

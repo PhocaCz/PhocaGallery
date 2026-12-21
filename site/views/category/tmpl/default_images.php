@@ -328,9 +328,14 @@ if (!empty($this->items)) {
                         $extLink1 = $item->extlink1[0];
                     }
 
-                    echo ' <a title="' . $item->extlink1[1] . '"'
+                    /*echo ' <a title="' . $item->extlink1[1] . '"'
                         . ' href="' . $extLink1 . '" target="' . $item->extlink1[2] . '" ' . $item->extlink1[5] . '>'
-                        . $item->extlink1[4] . '</a>';
+                        . $item->extlink1[4] . '</a>';*/
+                    echo ' <a title="' . PhocaGalleryUtils::escapeAttr($item->extlink1[1] ?? '') . '"'
+                        . ' href="' . PhocaGalleryUtils::safeUrl((string) $extLink1) . '"'
+                        . ' target="' . PhocaGalleryUtils::escapeAttr($item->extlink1[2] ?? '') . '" '
+                        . ($item->extlink1[5] ?? '') . '>'
+                        . ($item->extlink1[4] ?? '') . '</a>';
                 }
 
                 // ICON EXTERNAL LINK 2
@@ -345,9 +350,15 @@ if (!empty($this->items)) {
                         $extLink2 = $item->extlink2[0];
                     }
 
-                    echo ' <a title="' . $item->extlink2[1] . '"'
+                    /*echo ' <a title="' . $item->extlink2[1] . '"'
                         . ' href="' . $extLink2 . '" target="' . $item->extlink2[2] . '" ' . $item->extlink2[5] . '>'
-                        . $item->extlink2[4] . '</a>';
+                        . $item->extlink2[4] . '</a>';*/
+
+                    echo ' <a title="' . PhocaGalleryUtils::escapeAttr($item->extlink2[1] ?? '') . '"'
+                        . ' href="' . PhocaGalleryUtils::safeUrl((string) $extLink2) . '"'
+                        . ' target="' . PhocaGalleryUtils::escapeAttr($item->extlink2[2] ?? '') . '" '
+                        . ($item->extlink2[5] ?? '') . '>'
+                        . ($item->extlink2[4] ?? '') . '</a>';
 
                 }
 

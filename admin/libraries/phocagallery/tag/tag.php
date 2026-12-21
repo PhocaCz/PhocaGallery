@@ -139,38 +139,41 @@ class PhocaGalleryTag
 		$tl	= $params->get( 'tags_links', 0 );
 
 		foreach ($imgObject as $k => $v) {
-			$o .= '<span class="ph-tag-'.(int)$v->id.'">';
+			$o .= '<span class="ph-tag-' . (int) $v->id . '">';
+			$title = PhocaGalleryUtils::escapeAttr($v->title ?? '');
+
 			if ($tl == 0) {
-				$o .= $v->title;
+				$o .= $title;
 			} else if ($tl == 1) {
 				if ($v->link_ext != '') {
-					$o .= '<a href="'.$v->link_ext.'" '.$targetO.'>'.$v->title.'</a>';
+					$href = PhocaGalleryUtils::safeUrl((string) $v->link_ext);
+					$o .= '<a href="' . $href . '" ' . $targetO . '>' . $title . '</a>';
 				} else {
-					$o .= $v->title;
+					$o .= $title;
 				}
 			} else if ($tl == 2) {
-
 				if ($v->link_cat != '') {
 					$query = 'SELECT a.id, a.alias'
-					.' FROM #__phocagallery_categories AS a'
-					.' WHERE a.id = '.(int)$v->link_cat;
+						. ' FROM #__phocagallery_categories AS a'
+						. ' WHERE a.id = ' . (int) $v->link_cat;
 
 					$db->setQuery($query, 0, 1);
 					$category = $db->loadObject();
 
-
 					if (isset($category->id) && isset($category->alias)) {
 						$link = PhocaGalleryRoute::getCategoryRoute($category->id, $category->alias);
-						$o .= '<a href="'.$link.'" '.$targetO.'>'.$v->title.'</a>';
+						$href = PhocaGalleryUtils::safeUrl((string) $link);
+						$o .= '<a href="' . $href . '" ' . $targetO . '>' . $title . '</a>';
 					} else {
-						$o .= $v->title;
+						$o .= $title;
 					}
 				} else {
-					$o .= $v->title;
+					$o .= $title;
 				}
 			} else if ($tl == 3) {
 				$link = PhocaGalleryRoute::getCategoryRouteByTag($v->id);
-				$o .= '<a href="'.$link.'" '.$targetO.'>'.$v->title.'</a>';
+				$href = PhocaGalleryUtils::safeUrl((string) $link);
+				$o .= '<a href="' . $href . '" ' . $targetO . '>' . $title . '</a>';
 			}
 
 			$o .= '</span> ';

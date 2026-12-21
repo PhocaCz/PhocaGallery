@@ -41,8 +41,13 @@ class com_phocagalleryInstallerScript
 				if (Folder::create( $v[1], 0755 )) {
 
 
-					$data = "<html>\n<body bgcolor=\"#FFFFFF\">\n</body>\n</html>";
-					File::write($v[1].'/'."index.html", $data);
+					//$data = "<html>\n<body bgcolor=\"#FFFFFF\">\n</body>\n</html>";
+					//File::write($v[1].'/'."index.html", $data);
+
+					require_once JPATH_ADMINISTRATOR . '/components/com_phocagallery/libraries/loader.php';
+					phocagalleryimport('phocagallery.file.file');
+					PhocaGalleryFile::hardenFolder($v[1]);
+
 					$msg .= '<div><b><span style="color:#009933">Folder</span> ' . $v[0]
 						 .' <span style="color:#009933">created!</span></b></div>';
 

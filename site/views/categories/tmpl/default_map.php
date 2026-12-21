@@ -70,27 +70,54 @@ if ($this->tGeo['categorieslng'] == '' || $this->tGeo['categorieslat'] == '') {
 				if ($category->geotitle == '') {
 					$category->geotitle = $category->title;
 				}
+
+				$safeHref  = PhocaGalleryUtils::safeUrl((string) ($category->link ?? ''));
+				$safeTitle = PhocaGalleryText::strTrimAll(PhocaGalleryUtils::escapeAttr($category->geotitle ?? ''));
+
 				$extCategory = PhocaGalleryImage::isExtImage($category->extid);
 				if ($extCategory) {
-					$correctImageRes = PhocaGalleryPicasa::correctSizeWithRate($category->extw, $category->exth, $this->t['picasa_correct_width'], $this->t['picasa_correct_height']);
-					$imgLink = HTMLHelper::_( 'image', $category->linkthumbnailpath, str_replace('&raquo;', '-',$category->title), array('width' => $correctImageRes['width'], 'height' => $correctImageRes['height']));
+					$correctImageRes = PhocaGalleryPicasa::correctSizeWithRate(
+						$category->extw,
+						$category->exth,
+						$this->t['picasa_correct_width'],
+						$this->t['picasa_correct_height']
+					);
+					$extAlt  = PhocaGalleryUtils::escapeAttr(str_replace('&raquo;', '-', (string) ($category->title ?? '')));
+					$imgLink = HTMLHelper::_('image', $category->linkthumbnailpath, $extAlt, [
+						'width'  => $correctImageRes['width'],
+						'height' => $correctImageRes['height'],
+					]);
 				} else {
-					$imgLink = HTMLHelper::_( 'image', $category->linkthumbnailpath, PhocaGalleryText::strTrimAll(addslashes($category->geotitle )));
+					$imgLink = HTMLHelper::_('image', $category->linkthumbnailpath, $safeTitle);
 				}
+
+				// Plain/escaped description (safest, strips HTML tags into entities)
+				$safeDesc = PhocaGalleryText::strTrimAll(
+					PhocaGalleryUtils::escapeAttr($category->description ?? '')
+				);
+
 				$text = '<div style="text-align:left">'
-				.'<table border="0" cellspacing="5" cellpadding="5">'
-				.'<tr>'
-				.'<td align="left" colspan="2"><b><a href="'.$category->link.'">'. PhocaGalleryText::strTrimAll(addslashes($category->geotitle)).'</a></b></td>'
-				.'</tr>'
-				.'<tr>'
-				.'<td valign="top" align="left"><a href="'.$category->link.'">'. $imgLink . '</a></td>'
-				.'<td valign="top" align="left">'. PhocaGalleryText::strTrimAll(addslashes($category->description)).'</td>'
-				.'</tr></table></div>';
+					. '<table border="0" cellspacing="5" cellpadding="5">'
+					. '<tr>'
+					. '<td align="left" colspan="2"><b><a href="' . $safeHref . '">' . $safeTitle . '</a></b></td>'
+					. '</tr>'
+					. '<tr>'
+					. '<td valign="top" align="left"><a href="' . $safeHref . '">' . $imgLink . '</a></td>'
+					. '<td valign="top" align="left">' . $safeDesc . '</td>'
+					. '</tr></table></div>';
 
 				// Markers
 				$iconOutput = $map->setMarkerIcon(0);
 				echo $iconOutput['js'];
-				echo $map->setMarker($category->id, $category->geotitle, $category->description,$category->latitude, $category->longitude, $iconOutput['icon'], $text );
+				echo $map->setMarker(
+					$category->id,
+					$category->geotitle,
+					$category->description,
+					$category->latitude,
+					$category->longitude,
+					$iconOutput['icon'],
+					$text
+				);
 
 				echo $map->setListener();
 			}

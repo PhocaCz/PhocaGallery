@@ -30,6 +30,9 @@ class phocaGalleryViewphocaGalleryLinkImg extends HtmlView
 	protected $lists;
 
 	function display($tpl = null) {
+		// Only logged-in users who can create/edit content may use the editor-button views
+		PhocaGalleryAccess::checkLinkViewsAccess();
+
 		$app	= Factory::getApplication();
 
 		$this->r = new PhocaGalleryRenderAdminViews();

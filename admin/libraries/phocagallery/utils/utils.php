@@ -183,5 +183,27 @@ class PhocaGalleryUtils
 
 		return $ip;
 	}*/
+
+
+	public static function escapeAttr(mixed $value): string {
+		return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+	}
+
+	public static function safeUrl(string $url): string {
+		$trimmed = trim($url);
+		if ($trimmed === '') {
+			return '#';
+		}
+
+		if (str_starts_with($trimmed, '/') && !str_starts_with($trimmed, '//')) {
+			return htmlspecialchars($trimmed, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+		}
+
+		$scheme = strtolower((string) parse_url($trimmed, PHP_URL_SCHEME));
+		if (!in_array($scheme, ['http', 'https'], true)) {
+			return '#';
+		}
+
+		return htmlspecialchars($trimmed, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+	}
 }
-?>

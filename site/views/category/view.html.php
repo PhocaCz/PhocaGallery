@@ -1273,7 +1273,8 @@ class PhocaGalleryViewCategory extends HtmlView
 						$this->items[$iS]->extlink1[4] = '<svg class="ph-si ph-si-ext-link1"><use xlink:href="#ph-si-ext-link"></use></svg>';
 						$this->items[$iS]->extlink1[5] = '';
 					} else {
-						$this->items[$iS]->extlink1[4] = $this->items[$iS]->extlink1[1];
+						//$this->items[$iS]->extlink1[4] = $this->items[$iS]->extlink1[1];
+						$this->items[$iS]->extlink1[4] = PhocaGalleryUtils::escapeAttr($this->items[$iS]->extlink1[1]);
 						$this->items[$iS]->extlink1[5] = 'style="text-decoration:underline"';
 					}
 				} else {
@@ -1296,7 +1297,8 @@ class PhocaGalleryViewCategory extends HtmlView
 						$this->items[$iS]->extlink2[4] = '<svg class="ph-si ph-si-ext-link2"><use xlink:href="#ph-si-ext-link"></use></svg>';
 						$this->items[$iS]->extlink2[5] = '';
 					}else {
-						$this->items[$iS]->extlink2[4] = $this->items[$iS]->extlink2[1];
+						//$this->items[$iS]->extlink2[4] = $this->items[$iS]->extlink2[1];
+						$this->items[$iS]->extlink2[4] = PhocaGalleryUtils::escapeAttr($this->items[$iS]->extlink2[1]);
 						$this->items[$iS]->extlink2[5] = 'style="text-decoration:underline"';
 					}
 				} else {

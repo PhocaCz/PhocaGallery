@@ -23,6 +23,9 @@ class phocaGalleryViewphocaGalleryLinkCats extends HtmlView
 	protected $categoriesoutput;
 
 	function display($tpl = null) {
+		// Only logged-in users who can create/edit content may use the editor-button views
+		PhocaGalleryAccess::checkLinkViewsAccess();
+
 		$app	= Factory::getApplication();
 		$this->r = new PhocaGalleryRenderAdminViews();
 		$this->t = PhocaGalleryUtils::setVars('link');

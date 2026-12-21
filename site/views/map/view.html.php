@@ -145,6 +145,7 @@ class PhocaGalleryViewMap extends HtmlView
 					$map->geotitle	= '';
 				}
 			} else {
+				$map			= new \stdClass();
 				$map->longitude	= '';
 				$map->latitude	= '';
 				$map->zoom		= 2;

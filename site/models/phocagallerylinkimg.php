@@ -222,6 +222,21 @@ class PhocaGalleryModelPhocaGalleryLinkImg extends BaseDatabaseModel
 		$where[] = 'cc.published = 1';
 		$where[] = 'cc.approved = 1';
 
+		// Apply the same visibility rules as in the public category / detail views
+		$user = Factory::getUser();
+		if (!$user->authorise('core.manage', 'com_phocagallery')) {
+			$levels  = implode(',', array_map('intval', $user->getAuthorisedViewLevels()));
+			$uid     = (int)$user->id;
+			$uList   = 'REPLACE(cc.accessuserid, \' \', \'\')';
+			$uCond   = 'FIND_IN_SET('.$uid.', '.$uList.') > 0';
+			if ($uid > 0) {
+				// -1 in the list = all registered users
+				$uCond .= ' OR FIND_IN_SET(\'-1\', '.$uList.') > 0';
+			}
+			// accessuserid narrows the access level: if a list is set, the user must be in it
+			$where[] = '(cc.access = 0 OR (cc.access IN ('.$levels.') AND (cc.accessuserid IS NULL OR cc.accessuserid = \'\' OR '.$uCond.')))';
+		}
+
 		if ($filter_catid > 0) {
 			$where[] = 'a.catid = '.(int) $filter_catid;
 		}

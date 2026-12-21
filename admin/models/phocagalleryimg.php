@@ -212,6 +212,7 @@ class PhocaGalleryCpModelPhocaGalleryImg extends AdminModel
 	function save($data) {
 
 		$app						= Factory::getApplication();
+		$isForm = $app->isClient('administrator') && $app->getInput()->getCmd('option') === 'com_phocagallery';
 		$params						= ComponentHelper::getParams( 'com_phocagallery' );
 		$clean_thumbnails 			= $params->get( 'clean_thumbnails', 0 );
 		$fileOriginalNotExist		= 0;
@@ -347,10 +348,10 @@ class PhocaGalleryCpModelPhocaGalleryImg extends AdminModel
 		}
 
 		// Store to ref table
-		if (!isset($data['tags'])) {
+		if (!isset($data['tags']) && $isForm) {
 			$data['tags'] = array();
 		}
-		if ((int)$table->id > 0) {
+		if ((int)$table->id > 0 && isset($data['tags'])) {
 			PhocaGalleryTag::storeTags($data['tags'], (int)$table->id);
 		}
 
@@ -398,7 +399,7 @@ class PhocaGalleryCpModelPhocaGalleryImg extends AdminModel
 			if ($task == 'save2new') {
 				// Don't create automatically thumbnails in case, we are going to add new image
 			} else {
-				$file_thumb = PhocaGalleryFileThumbnail::getOrCreateThumbnail($data['filename'], $refresh_url, 1, 1, 1);
+				$file_thumb = PhocaGalleryFileThumbnail::getOrCreateThumbnail($data['filename'], $refresh_url, 1, 1, 1, $isForm ? 0 : 1);
 			}
 			//Clean Thumbs Folder if there are thumbnail files but not original file
 			if ($clean_thumbnails == 1) {
@@ -458,8 +459,9 @@ class PhocaGalleryCpModelPhocaGalleryImg extends AdminModel
 			// All id we want to delete - gel all filenames
 			foreach ($fileObject as $key => $value) {
 				//The file can be stored in other category - don't delete it from server because other category use it
-				$querys = "SELECT id as id FROM #__phocagallery WHERE filename='".$value->filename."' ";
-				$this->_db->setQuery($queryd);
+				//$querys = "SELECT id as id FROM #__phocagallery WHERE filename='".$this->_db->quote($value->filename)."' ";
+				$querys = "SELECT id as id FROM #__phocagallery WHERE filename=" . $this->_db->quote($value->filename);
+				$this->_db->setQuery($querys);
 				$sameFileObject = $this->_db->loadObject();
 				// same file in other category doesn't exist - we can delete it
 				if (!$sameFileObject) {

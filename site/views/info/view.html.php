@@ -97,6 +97,11 @@ class PhocaGalleryViewInfo extends HtmlView
 		$model	= $this->getModel();
 		$this->info	= $model->getData();
 
+		// No data (not found, not published or no access)
+		if (empty($this->info)) {
+			throw new \Exception(Text::_('JERROR_LAYOUT_PAGE_NOT_FOUND'), 404);
+		}
+
 
 		// Back button
 		/*$this->t['backbutton'] = '';

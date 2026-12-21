@@ -25,6 +25,11 @@ class PhocaGalleryController extends BaseController
 			$cachable 	= true;
 		}
 		
+		// Editor-button (link) views list internal data - allow only users who can create/edit content
+		$linkViews = array('phocagallerylinks', 'phocagallerylinkcats', 'phocagallerylinkimg');
+		if (in_array(strtolower((string)Factory::getApplication()->getInput()->getCmd('view', '')), $linkViews, true)) {
+			PhocaGalleryAccess::checkLinkViewsAccess();
+		}
 		$document 	= Factory::getDocument();
 
 		$safeurlparams = array('catid'=>'INT','id'=>'INT','cid'=>'ARRAY','year'=>'INT','month'=>'INT','limit'=>'INT','limitstart'=>'INT',

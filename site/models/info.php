@@ -15,6 +15,7 @@ use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Factory;
 
 jimport('joomla.application.component.model');
+phocagalleryimport('phocagallery.access.access');
 
 class PhocaGalleryModelInfo extends BaseDatabaseModel
 {
@@ -46,14 +47,20 @@ class PhocaGalleryModelInfo extends BaseDatabaseModel
 		// Lets load the content if it doesn't already exist
 		if (empty($this->_data)) {
 			// First try to get image data
-			$query = 'SELECT a.title, a.filename, a.description, a.exto, a.extid, a.metakey, a.metadesc,'
+			$query = 'SELECT a.title, a.filename, a.description, a.exto, a.extid, a.metakey, a.metadesc, c.access AS cataccess, c.accessuserid AS cataccessuserid,'
 				.' CASE WHEN CHAR_LENGTH(c.alias) THEN CONCAT_WS(\':\', c.id, c.alias) ELSE c.id END as catslug,'
 				.' CASE WHEN CHAR_LENGTH(a.alias) THEN CONCAT_WS(\':\', a.id, a.alias) ELSE a.id END as slug'
 				.' FROM #__phocagallery AS a'
 				.' LEFT JOIN #__phocagallery_categories AS c ON c.id = a.catid'
-				.' WHERE a.id = '. (int) $this->_id;
+				.' WHERE a.id = '. (int) $this->_id
+				.' AND a.published = 1 AND a.approved = 1 AND c.published = 1 AND c.approved = 1';
 			$this->_db->setQuery($query, 0, 1);
 			$this->_data 	= $this->_db->loadObject();
+			if (!$this->_hasAccess($this->_data)) {
+				$this->_data = null;
+			} else {
+				unset($this->_data->cataccess, $this->_data->cataccessuserid);
+			}
 
 			/*
 			if (isset($image->description) && $image->description != '') {
@@ -67,6 +74,17 @@ class PhocaGalleryModelInfo extends BaseDatabaseModel
 		return true;
 	}
 
+
+	/*
+	 * Image / category data are returned only if the category and the item are published and approved
+	 * and the user has the access right (same rules as in the detail view)
+	 */
+	protected function _hasAccess($item) {
+		if (empty($item)) {
+			return false;
+		}
+		return PhocaGalleryAccess::canViewCategoryItem($item->cataccess, $item->cataccessuserid);
+	}
 
 	function _initData() {
 		if (empty($this->_data)) {

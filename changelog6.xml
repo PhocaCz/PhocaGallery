@@ -3,6 +3,23 @@
 	<changelog>
 		<element>com_phocagallery</element>
 		<type>component</type>
+		<version>6.1.9</version>
+		<security>
+			<item><![CDATA[Added HTML escaping and safe URL handling for external links, tags, comments, and map markers.]]></item>
+			<item><![CDATA[Enabled SSL certificate verification for Imgur cURL requests.]]></item>
+			<item><![CDATA[Hardened main and avatar upload folders during creation and updates.]]></item>
+			<item><![CDATA[Map and info views now check published/approved state and category access rights]]></item>
+			<item><![CDATA[Editor button link views are now restricted to users who can create or edit content]]></item>
+			<item><![CDATA[Link image list respects category access and user restrictions]]></item>
+		</security>
+		<fix>
+			<item><![CDATA[Fixed image deletion to check remaining duplicates before removing thumbnails.]]></item>
+			<item><![CDATA[Map view no longer fails with a database error when catid is missing in SEF URLs]]></item>
+		</fix>
+	</changelog>
+	<changelog>
+		<element>com_phocagallery</element>
+		<type>component</type>
 		<version>6.1.8</version>
 		<security>
 			<item><![CDATA[Images could be deleted, published or unpublished in other categories (category is now taken from the image, not from the request)]]></item>

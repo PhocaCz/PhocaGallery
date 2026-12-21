@@ -73,7 +73,8 @@ class PhocaGalleryModelDetail extends BaseDatabaseModel
 					.' WHERE a.id = '.(int) $this->_id
 					. $whereLang
 					.' AND a.published > 0'
-					.' AND a.approved > 0';
+					.' AND a.approved > 0'
+					.' AND c.published = 1 AND c.approved = 1';// the category must be published and approved too
 					//.' ORDER BY a.'.$imageOrdering;
 			$this->_db->setQuery($query);
 			$this->_data = $this->_db->loadObject();
