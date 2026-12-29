@@ -3,6 +3,17 @@
 	<changelog>
 		<element>com_phocagallery</element>
 		<type>component</type>
+		<version>6.1.10</version>
+		<security>
+			<item><![CDATA[Improved access checks in comment and rating features]]></item>
+		</security>
+		<fix>
+			<item><![CDATA[Fixed validation of comment forms]]></item>
+		</fix>
+	</changelog>
+	<changelog>
+		<element>com_phocagallery</element>
+		<type>component</type>
 		<version>6.1.9</version>
 		<security>
 			<item><![CDATA[Added HTML escaping and safe URL handling for external links, tags, comments, and map markers.]]></item>

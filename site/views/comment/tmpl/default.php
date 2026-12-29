@@ -174,7 +174,7 @@ if ($this->t['externalcommentsystem'] == 1) {
 			echo '<input type="hidden" name="view" value="comment" />';
 			echo '<input type="hidden" name="controller" value="comment" />';
 			echo '<input type="hidden" name="id" value="'. $this->t['id'].'" />';
-			echo '<input type="hidden" name="catid" value="'. $this->t['catid'].'" />';
+			echo '<input type="hidden" name="catid" value="'. htmlspecialchars($this->t['catid'], ENT_QUOTES, 'UTF-8').'" />';
 			echo '<input type="hidden" name="Itemid" value="'. $this->itemId .'" />';
 			echo HTMLHelper::_( 'form.token' );
 			echo '</form>';

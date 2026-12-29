@@ -50,6 +50,34 @@ class PhocaGalleryAccess
 		return (int)self::getUserRight('accessuserid', $catAccessUserId, $catAccess, $user->getAuthorisedViewLevels(), $user->get('id', 0), 0) > 0;
 	}
 
+	/**
+	 * May the current user see this image (and so read or add comments and ratings)?
+	 * Image and category must be published and approved, category access rights must be met.
+	 */
+	public static function canViewImage($imageId) {
+		$db    = Factory::getDBO();
+		$query = 'SELECT c.access, c.accessuserid FROM #__phocagallery AS a'
+			.' INNER JOIN #__phocagallery_categories AS c ON c.id = a.catid'
+			.' WHERE a.id = '.(int)$imageId
+			.' AND a.published = 1 AND a.approved = 1 AND c.published = 1 AND c.approved = 1';
+		$db->setQuery($query, 0, 1);
+		$item = $db->loadObject();
+		return !empty($item) && self::canViewCategoryItem($item->access, $item->accessuserid);
+	}
+
+	/**
+	 * The same rule for a category (category comments and ratings).
+	 */
+	public static function canViewCategory($categoryId) {
+		$db    = Factory::getDBO();
+		$query = 'SELECT c.access, c.accessuserid FROM #__phocagallery_categories AS c'
+			.' WHERE c.id = '.(int)$categoryId
+			.' AND c.published = 1 AND c.approved = 1';
+		$db->setQuery($query, 0, 1);
+		$item = $db->loadObject();
+		return !empty($item) && self::canViewCategoryItem($item->access, $item->accessuserid);
+	}
+
 	/*
 	 * Get info about access in only one category
 	 */

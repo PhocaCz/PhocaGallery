@@ -50,6 +50,11 @@ class PhocaGalleryViewRatingImgA extends HtmlView
 
 
 
+		if (!PhocaGalleryAccess::canViewImage($ratingId)) {
+			echo json_encode(array('status' => '0', 'error' => Text::_('JERROR_ALERTNOAUTHOR')));
+			return;
+		}
+
 		if ($task == 'refreshrate' && (int)$param['display_rating_img'] == 2) {
 			$ratingOutput 		= PhocaGalleryRateImage::renderRateImg((int)$ratingId, $param['display_rating_img'], $small, true);// ID of
 			$response = array(

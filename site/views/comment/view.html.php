@@ -50,6 +50,11 @@ class PhocaGalleryViewComment extends HtmlView
 		$this->t['id']		= $app->getInput()->get('id', 0, 'int');
 		$this->t['catid'] 	= $app->getInput()->get('catid', '', 'string');
 
+		// Comments are shown only if they are enabled and the user may view the image
+		if ((int)$this->params->get('display_comment_img', 0) == 0 || !PhocaGalleryAccess::canViewImage($this->t['id'])) {
+			throw new \Exception(Text::_('JGLOBAL_RESOURCE_NOT_FOUND'), 404);
+		}
+
 		$this->t['maxcommentchar']			= $this->params->get( 'max_comment_char', 1000 );
 		$this->t['displaycommentimg']		= $this->params->get( 'display_comment_img', 0 );
 		$this->t['detailwindowbackgroundcolor']= $this->params->get( 'detail_window_background_color', '#ffffff' );

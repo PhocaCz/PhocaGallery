@@ -66,6 +66,10 @@ class PhocaGalleryControllerComment extends PhocaGalleryController
 		$post['imgid'] 	= (int)$id;
 		$post['userid']	= $user->id;
 
+		if ((int)$params->get('display_comment_img', 0) == 0 || !PhocaGalleryAccess::canViewImage($post['imgid'])) {
+			throw new \Exception(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+		}
+
 		$catidAlias 	= $catid;
 		$imgidAlias 	= $id;
 		if ($view != 'comment') {
@@ -85,11 +89,11 @@ class PhocaGalleryControllerComment extends PhocaGalleryController
 			$emptyForm	= 0;
 			if ($post['title'] == '') {
 				$msg .= Text::_('COM_PHOCAGALLERY_ERROR_COMMENT_TITLE') . ' ';
-				$emtyForm = 1;
+				$emptyForm = 1;
 			}
 			if ($post['comment'] == '') {
 				$msg .= Text::_('COM_PHOCAGALLERY_ERROR_COMMENT_COMMENT');
-				$emtyForm = 1;
+				$emptyForm = 1;
 			}
 			if ($emptyForm == 0) {
 				if ($access > 0 && $user->id > 0) {

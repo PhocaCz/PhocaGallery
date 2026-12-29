@@ -824,6 +824,10 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
 		}
 
 
+		if (!PhocaGalleryAccess::canViewCategory($post['catid'])) {
+			throw new \Exception(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+		}
+
 		$model = $this->getModel('category');
 
 		$checkUserVote	= PhocaGalleryRateCategory::checkUserVote( $post['catid'], $post['userid'] );
@@ -920,6 +924,10 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
 			$this->setRedirect( Route::_('index.php?option=com_phocagallery', false) );
 		}
 
+		if (!PhocaGalleryAccess::canViewCategory($post['catid'])) {
+			throw new \Exception(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+		}
+
 		$model = $this->getModel('category');
 
 		$checkUserComment	= PhocaGalleryCommentCategory::checkUserComment( $post['catid'], $post['userid'] );
@@ -933,11 +941,11 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
 			$emptyForm	= 0;
 			if ($post['title'] == '') {
 				$msg .= Text::_('COM_PHOCAGALLERY_ERROR_COMMENT_TITLE') . ' ';
-				$emtyForm = 1;
+				$emptyForm = 1;
 			}
 			if ($post['comment'] == '') {
 				$msg .= Text::_('COM_PHOCAGALLERY_ERROR_COMMENT_COMMENT');
-				$emtyForm = 1;
+				$emptyForm = 1;
 			}
 			if ($emptyForm == 0) {
 				if ($access > 0 && $user->id > 0) {

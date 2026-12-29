@@ -84,6 +84,11 @@ class PhocaGalleryViewCommentImgA extends HtmlView
 				return;
 			}
 
+			if (!PhocaGalleryAccess::canViewImage($post['imgid'])) {
+				echo json_encode(array('status' => '0', 'error' => Text::_('JERROR_ALERTNOAUTHOR')));
+				return;
+			}
+
 			$model = $this->getModel();
 
 
