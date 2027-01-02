@@ -58,6 +58,14 @@ class PhocaGalleryControllerUser extends PhocaGalleryController
 			exit;
 		}
 
+		// Every task of the user control panel needs a logged in user. A guest has user ID 0, which
+		// would otherwise match all categories without an owner (owner_id = 0).
+		if (Factory::getUser()->guest) {
+			$app->enqueueMessage(Text::_('COM_PHOCAGALLERY_NOT_AUTHORISED_ACTION'), 'error');
+			$app->redirect(Route::_('index.php?option=com_users&view=login', false));
+			exit;
+		}
+
 		// Category
 		$this->registerTask( 'createcategory', 'createcategory' );//
 
@@ -924,6 +932,8 @@ class PhocaGalleryControllerUser extends PhocaGalleryController
 
 
 	function ytbupload() {
+
+		Session::checkToken('request') or jexit('Invalid Token');
 
 		jimport('joomla.client.helper');
 		$app		= Factory::getApplication();

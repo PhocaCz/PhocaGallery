@@ -506,6 +506,10 @@ class PhocaGalleryViewCategory extends HtmlView
 		if (!empty($this->category)) {
 			$rightDisplayDelete = PhocaGalleryAccess::getUserRight('deleteuserid', $this->category->deleteuserid, 2, $this->t['user']->getAuthorisedViewLevels(), $this->t['user']->get('id', 0), 0);
 		}
+		// No publish/delete controls in tag search, the images come from other categories
+		if ((int)$this->tagId > 0) {
+			$rightDisplayDelete = 0;
+		}
 		if ($rightDisplayDelete == 1) {
 			$this->t['trash']				= 1;
 			$this->t['publish_unpublish']	= 1;

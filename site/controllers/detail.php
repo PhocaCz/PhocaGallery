@@ -26,6 +26,7 @@ class PhocaGalleryControllerDetail extends PhocaGalleryController
     }
 
 	function rate() {
+		Session::checkToken('request') or jexit(Text::_('JINVALID_TOKEN'));
 		$app	= Factory::getApplication();
 		$params			= $app->getParams();
 		$detailWindow	= $params->get( 'detail_window', 0 );

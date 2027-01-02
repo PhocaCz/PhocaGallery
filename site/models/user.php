@@ -332,6 +332,10 @@ class PhocagalleryModelUser extends BaseDatabaseModel
 
 	function isOwnerCategory($userId, $categoryId) {
 
+		if ((int)$userId < 1) {
+			return false;
+		}
+
 		$query = 'SELECT cc.id'
 			. ' FROM #__phocagallery_categories AS cc'
 			. ' WHERE cc.owner_id = '.(int)$userId
@@ -350,6 +354,10 @@ class PhocagalleryModelUser extends BaseDatabaseModel
 	 * Check if owner category is catid
 	 */
 	function isOwnerCategorySubCat($userId, $categoryId) {
+
+		if ((int)$userId < 1) {
+			return false;
+		}
 
 		$query = 'SELECT cc.id'
 			. ' FROM #__phocagallery_categories AS cc'
@@ -372,6 +380,10 @@ class PhocagalleryModelUser extends BaseDatabaseModel
 	 */
 
 	function isOwnerCategoryImage($userId, $imageId) {
+
+		if ((int)$userId < 1) {
+			return false;
+		}
 
 		$query = 'SELECT cc.id'
 			. ' FROM #__phocagallery_categories AS cc'
@@ -701,8 +713,8 @@ class PhocagalleryModelUser extends BaseDatabaseModel
 
 		foreach ($file_object as $key => $value) {
 			//The file can be stored in other category - don't delete it from server because other category use it
-			$querys = "SELECT id as id FROM #__phocagallery WHERE filename='".$value->filename."' ";
-			$this->_db->setQuery($queryd);
+			$querys = 'SELECT id FROM #__phocagallery WHERE filename = '.$this->_db->quote($value->filename);
+			$this->_db->setQuery($querys, 0, 1);
 			$same_file_object = $this->_db->loadObject();
 			/*if(!$this->_db->query()) {
 				$this->setError('Database Error 2');

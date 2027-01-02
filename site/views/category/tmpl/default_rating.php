@@ -9,6 +9,7 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die('Restricted access');
+use Joomla\CMS\Session\Session;
 use Joomla\CMS\Language\Text;
 // SEF problem
 $isThereQMR = false;
@@ -47,11 +48,11 @@ if ($this->t['alreay_rated']) {
 
 	echo '<ul class="star-rating">'
 		.'<li class="current-rating" style="width:'.$this->t['voteswidth'].'px"></li>'
-		.'<li><a href="'.htmlspecialchars($this->t['action']).$amp.'controller=category&task=rate&rating=1&tab='.$this->t['currenttab']['rating'].$this->t['limitstarturl'].'" title="'. Text::sprintf('COM_PHOCAGALLERY_STAR_OUT_OF', 1, 5). '" class="star1">1</a></li>';
+		.'<li><a href="'.htmlspecialchars($this->t['action']).$amp.'controller=category&task=rate&'.Session::getFormToken().'=1&rating=1&tab='.$this->t['currenttab']['rating'].$this->t['limitstarturl'].'" title="'. Text::sprintf('COM_PHOCAGALLERY_STAR_OUT_OF', 1, 5). '" class="star1">1</a></li>';
 
 	for ($i = 2;$i < 6;$i++) {
 
-		echo '<li><a href="'.htmlspecialchars($this->t['action']).$amp.'controller=category&task=rate&rating='.$i.'&tab='.$this->t['currenttab']['rating'].$this->t['limitstarturl'].'" title="'. Text::sprintf('COM_PHOCAGALLERY_STARS_OUT_OF', $i, 5) .'" class="stars'.$i.'">'.$i.'</a></li>';
+		echo '<li><a href="'.htmlspecialchars($this->t['action']).$amp.'controller=category&task=rate&'.Session::getFormToken().'=1&rating='.$i.'&tab='.$this->t['currenttab']['rating'].$this->t['limitstarturl'].'" title="'. Text::sprintf('COM_PHOCAGALLERY_STARS_OUT_OF', $i, 5) .'" class="stars'.$i.'">'.$i.'</a></li>';
 	}
 	echo '</ul>';
 }

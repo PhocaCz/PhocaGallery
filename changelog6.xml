@@ -3,6 +3,15 @@
 	<changelog>
 		<element>com_phocagallery</element>
 		<type>component</type>
+		<version>6.1.11</version>
+		<security>
+			<item><![CDATA[Fixed unauthorised disclosure of restricted category images in RSS feeds]]></item>
+			<item><![CDATA[Security hardening: Improved access control, CSRF protection and handling of unpublished content and file downloads]]></item>
+		</security>
+	</changelog>
+	<changelog>
+		<element>com_phocagallery</element>
+		<type>component</type>
 		<version>6.1.10</version>
 		<security>
 			<item><![CDATA[Improved access checks in comment and rating features]]></item>

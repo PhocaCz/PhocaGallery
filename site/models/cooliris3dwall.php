@@ -30,7 +30,8 @@ class PhocagalleryModelCooliris3DWall extends BaseDatabaseModel
 			$query = 'SELECT c.*,' .
 				' CASE WHEN CHAR_LENGTH(c.alias) THEN CONCAT_WS(\':\', c.id, c.alias) ELSE c.id END as slug '.
 				' FROM #__phocagallery_categories AS c' .
-				' WHERE c.id = '. (int) $id;
+				' WHERE c.id = '. (int) $id .
+				' AND c.published = 1 AND c.approved = 1';
 			$this->_db->setQuery($query, 0, 1);
 			$category = $this->_db->loadObject();
 

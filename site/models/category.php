@@ -20,6 +20,7 @@ use Joomla\CMS\Table\Table;
 jimport('joomla.application.component.model');
 phocagalleryimport('phocagallery.ordering.ordering');
 phocagalleryimport('phocagallery.file.filethumbnail');
+phocagalleryimport('phocagallery.access.access');
 
 class PhocagalleryModelCategory extends BaseDatabaseModel
 {
@@ -130,7 +131,8 @@ class PhocagalleryModelCategory extends BaseDatabaseModel
 			//$whereUser	= ' AND ua.id ='.(int)$user->id;
 		}
 
-		if ($rightDisplayDelete == 0 ) {
+		// Unpublished images are listed only in the user's own category view, never in tag search
+		if ($rightDisplayDelete == 0 || (int)$tagId > 0) {
 			$published  = ' AND a.published = 1';
 			$published  .= ' AND a.approved = 1';
 		} else {
@@ -143,6 +145,8 @@ class PhocagalleryModelCategory extends BaseDatabaseModel
 		}
 		if ((int)$tagId > 0) {
 			$wheres[]	= ' t.tagid= '.(int)$tagId;
+			// Tag search spans all categories, so the category state and access rights must be checked here
+			$wheres[]	= ' a.catid IN ('.implode(',', PhocaGalleryAccess::getViewableCategoryIds()).')';
 		} else {
 			$wheres[]	= ' a.catid= '.(int)$this->_id;
 		}

@@ -434,6 +434,8 @@ class PhocaGalleryImageFront
             ' WHERE a.catid = '.(int) $categoryid.
             ' AND a.published = 1'.
 			' AND a.approved = 1'.
+			' AND c.published = 1'.
+			' AND c.approved = 1'.
             $ordering.
 			' LIMIT 0,5';
 		$db->setQuery($query);
@@ -491,6 +493,8 @@ class PhocaGalleryImageFront
             ' WHERE a.catid = '.(int) $categoryid.
             ' AND a.published = 1'.
 			' AND a.approved = 1'.
+			' AND c.published = 1'.
+			' AND c.approved = 1'.
             $ordering.
 			' LIMIT 0,1';
 		$db->setQuery($query);

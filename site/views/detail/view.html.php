@@ -208,6 +208,12 @@ class PhocaGalleryViewDetail extends HtmlView
 				$document->addCustomTag( "<style type=\"text/css\"> \n" . $oS . " </style> \n");
 		}
 */
+		// The phocadownload request parameter must not enable downloading which is disabled in the options
+		// (default 2 is the same as in config.xml and in the category view)
+		if ((int)$this->params->get( 'display_icon_download', 2 ) == 0) {
+			$var['download'] = 0;
+		}
+
 		// Download from the detail view which is not in the popupbox
 		if ($var['download'] == 2 ){
 			$this->t['display_icon_download'] = 2;

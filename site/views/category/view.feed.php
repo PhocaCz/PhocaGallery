@@ -21,6 +21,7 @@ use Joomla\CMS\Uri\Uri;
 
 jimport( 'joomla.application.component.view');
 phocagalleryimport( 'phocagallery.ordering.ordering');
+phocagalleryimport( 'phocagallery.access.access');
 phocagalleryimport( 'phocagallery.picasa.picasa');
 phocagalleryimport( 'phocagallery.facebook.fbsystem');
 
@@ -31,7 +32,6 @@ class PhocaGalleryViewCategory extends HtmlView
 
 		$app		= Factory::getApplication();
 		$user 		= Factory::getUser();
-		$userLevels	= implode (',', $user->getAuthorisedViewLevels());
 		$db 		= Factory::getDBO();
 		$menu 		= $app->getMenu();
 		$document	= Factory::getDocument();
@@ -53,12 +53,9 @@ class PhocaGalleryViewCategory extends HtmlView
 		if($id > 0) {
 			$wheres[]	= ' c.id ='.(int)$id;
 		} else {
-			if (count($categories) > 1) {
-				\Joomla\Utilities\ArrayHelper::toInteger($categories);
-				$categoriesString	= implode(',', $categories);
-				$wheres[]	= ' c.id IN ( '.$categoriesString.' ) ';
-			} else if ((int)$categories > 0) {
-				$wheres[]	= ' c.id IN ( '.$categories.' ) ';
+			$categoryIds = array_filter(\Joomla\Utilities\ArrayHelper::toInteger((array)$categories));
+			if (!empty($categoryIds)) {
+				$wheres[]	= ' c.id IN ( '.implode(',', $categoryIds).' ) ';
 			}
 		}
 
@@ -68,12 +65,8 @@ class PhocaGalleryViewCategory extends HtmlView
 		$wheres[]	= ' a.approved = 1';
 		$wheres[]	= ' c.published = 1';
 		$wheres[]	= ' c.approved = 1';
-		$wheres[] 	= ' c.access IN ('.$userLevels.')';
-		$u = " (c.accessuserid LIKE '%0%' OR c.accessuserid LIKE '%-1%' OR c.accessuserid LIKE '%,".(int)$user->id."' OR c.accessuserid LIKE '".(int)$user->id.",%' OR c.accessuserid LIKE '%,".(int)$user->id.",%' OR c.accessuserid =".(int)$user->id.") ";
-
-		$e = 'c.accessuserid IS NULL';
-
-		$wheres[] = ' CASE WHEN c.accessuserid IS NOT NULL THEN '.$u.' ELSE '.$e.' END';
+		// Access level and access rights (accessuserid) of the category
+		$wheres[]	= ' c.id IN ( '.implode(',', PhocaGalleryAccess::getViewableCategoryIds()).' )';
 
 		$query = 'SELECT a.*, c.alias as catalias, c.title as categorytitle'
 			.' FROM #__phocagallery AS a'

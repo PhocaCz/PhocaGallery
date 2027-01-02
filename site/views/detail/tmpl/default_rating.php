@@ -9,6 +9,7 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die('Restricted access');
+use Joomla\CMS\Session\Session;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 $app = Factory::getApplication();
@@ -69,14 +70,14 @@ if ((int)$this->t['display_rating_img'] == 1) {
 
 		echo '<td style="text-align:left"><ul class="star-rating">'
 			.'<li class="current-rating" style="width:'.$this->t['voteswidthimg'].'px"></li>'
-			//.'<li><a href="'.$this->t['action'].$amp.'controller=detail&task=rate&rating=1" title="1 '. JText::_('COM_PHOCAGALLERY_STAR_OUT_OF').' 5" class="star1">1</a></li>';
+			//.'<li><a href="'.$this->t['action'].$amp.'controller=detail&task=rate&'.Session::getFormToken().'=1&rating=1" title="1 '. JText::_('COM_PHOCAGALLERY_STAR_OUT_OF').' 5" class="star1">1</a></li>';
 
-			.'<li><a href="'.htmlspecialchars($this->t['action']).$amp.'controller=detail&task=rate&rating=1" title="'. Text::sprintf('COM_PHOCAGALLERY_STAR_OUT_OF', 1, 5). '" class="star1">1</a></li>';
+			.'<li><a href="'.htmlspecialchars($this->t['action']).$amp.'controller=detail&task=rate&'.Session::getFormToken().'=1&rating=1" title="'. Text::sprintf('COM_PHOCAGALLERY_STAR_OUT_OF', 1, 5). '" class="star1">1</a></li>';
 
 		for ($i = 2;$i < 6;$i++) {
-			//echo '<li><a href="'.$this->t['action'].$amp.'controller=detail&task=rate&rating='.$i.'" title="'.$i.' '. JText::_('COM_PHOCAGALLERY_STARS_OUT_OF').' 5" class="stars'.$i.'">'.$i.'</a></li>';
+			//echo '<li><a href="'.$this->t['action'].$amp.'controller=detail&task=rate&'.Session::getFormToken().'=1&rating='.$i.'" title="'.$i.' '. JText::_('COM_PHOCAGALLERY_STARS_OUT_OF').' 5" class="stars'.$i.'">'.$i.'</a></li>';
 
-			echo '<li><a href="'.htmlspecialchars($this->t['action']).$amp.'controller=detail&task=rate&rating='.$i.'" title="'.Text::sprintf('COM_PHOCAGALLERY_STARS_OUT_OF', $i, 5). '" class="stars'.$i.'">'.$i.'</a></li>';
+			echo '<li><a href="'.htmlspecialchars($this->t['action']).$amp.'controller=detail&task=rate&'.Session::getFormToken().'=1&rating='.$i.'" title="'.Text::sprintf('COM_PHOCAGALLERY_STARS_OUT_OF', $i, 5). '" class="stars'.$i.'">'.$i.'</a></li>';
 		}
 		echo '</ul></td></tr>';
 	}

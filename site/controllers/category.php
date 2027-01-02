@@ -798,6 +798,7 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
 
 
 	function rate() {
+		Session::checkToken('request') or jexit(Text::_('JINVALID_TOKEN'));
 		$app	= Factory::getApplication();
 
 		$user 		= Factory::getUser();
@@ -1076,6 +1077,14 @@ class PhocaGalleryControllerCategory extends PhocaGalleryController
 			// $app->redirect(JRoute::_($this->_url. $limitStartUrl->subcat . $limitStartUrl->image, false), $msg);
 			// exit;
 		// }
+
+		// The parent comes from the request: require the same rights the form is displayed with
+		$parentAccess = PhocaGalleryAccess::getCategoryAccess((int)$post['parent_id']);
+		if (empty($parentAccess)
+			|| !PhocaGalleryAccess::canViewCategory((int)$post['parent_id'])
+			|| (int)PhocaGalleryAccess::getUserRight('uploaduserid', $parentAccess->uploaduserid, 2, $user->getAuthorisedViewLevels(), $user->get('id', 0), 0) != 1) {
+			throw new \Exception(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+		}
 
 		$subCatCount = $model->getCountUserSubCat($user->id);
 		$subCatCount = (int)$subCatCount + 1;

@@ -78,6 +78,26 @@ class PhocaGalleryAccess
 		return !empty($item) && self::canViewCategoryItem($item->access, $item->accessuserid);
 	}
 
+	/**
+	 * IDs of all published and approved categories the current user may see.
+	 * For list queries (feeds, tag search), so they apply exactly the same rule as the category and detail views.
+	 * Never returns an empty array, so the result can be used in SQL "IN ()".
+	 */
+	public static function getViewableCategoryIds() {
+		$db    = Factory::getDBO();
+		$query = 'SELECT c.id, c.access, c.accessuserid FROM #__phocagallery_categories AS c'
+			.' WHERE c.published = 1 AND c.approved = 1';
+		$db->setQuery($query);
+
+		$ids = array(0);
+		foreach ((array)$db->loadObjectList() as $category) {
+			if (self::canViewCategoryItem($category->access, $category->accessuserid)) {
+				$ids[] = (int)$category->id;
+			}
+		}
+		return $ids;
+	}
+
 	/*
 	 * Get info about access in only one category
 	 */
